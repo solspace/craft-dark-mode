@@ -26,7 +26,7 @@ test('comparison assets and labels require the environment opt-in as well as dev
                     return $messages[$label] ?? $label;
                 }
             }
-            $view = new class {
+            $view = new class extends \\craft\\web\\View {
                 public array $assets = []; public string $js = '';
                 public function hook($name, $callback) { $context = []; $callback($context); }
                 public function registerAssetBundle($asset) { $this->assets[] = $asset; }
@@ -39,6 +39,7 @@ test('comparison assets and labels require the environment opt-in as well as dev
                 public function getRequest() { return new class {
                     public function getIsConsoleRequest() { return false; }
                     public function getIsCpRequest() { return true; }
+                    public function getActionSegments() { return null; }
                 }; }
                 public function getView() { return $this->view; }
                 public function getUser() { return new class($this->authenticated) {

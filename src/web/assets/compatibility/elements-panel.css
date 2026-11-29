@@ -1,0 +1,80 @@
+:root[data-dark-mode="dark"] .yii-debug-toolbar :is(.yii-debug-toolbar__bar, .yii-debug-toolbar__view, .yii-debug-toolbar__ajax_info) {
+    background: var(--dm-overlay);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-toolbar :is(.yii-debug-toolbar__title, .yii-debug-toolbar__block_active, .yii-debug-toolbar__ajax:hover) {
+    background: var(--dm-hover);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-toolbar :is(.yii-debug-toolbar__toggle-icon, .yii-debug-toolbar__external-icon) {
+    filter: brightness(0) invert(1);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-toolbar .yii-debug-toolbar__block {
+    border-color: var(--dm-border-muted);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-toolbar .yii-debug-toolbar__block a {
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-toolbar .yii-debug-toolbar__block a.yii-debug-toolbar__label {
+    color: #fff;
+}
+
+:root[data-dark-mode="dark"] body:has(> .yii-debug-main-container.default-view) {
+    background-color: var(--dm-canvas);
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-main-container.default-view .main-container a {
+    color: var(--dm-link);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-main-container.default-view :is(.list-group-item, .dropdown-menu, .btn-light, .form-control) {
+    background-color: var(--dm-overlay);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-main-container.default-view :is(.list-group-item.active, .list-group-item:hover, .dropdown-item:hover, .btn-light:hover) {
+    background-color: var(--dm-selected);
+    border-color: var(--dm-border);
+    color: var(--dm-heading);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-main-container.default-view .callout {
+    background-color: var(--dm-surface);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-main-container.default-view .callout-success {
+    border-color: var(--border-success);
+    color: var(--fg-success);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-main-container.default-view .callout-info {
+    color: var(--dm-link);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-main-container.default-view .callout-danger {
+    border-color: var(--border-error);
+    color: var(--fg-error);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-main-container.default-view .table {
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-main-container.default-view .table :is(td, th) {
+    border-color: var(--dm-border);
+}
+
+:root[data-dark-mode="dark"] .yii-debug-main-container.default-view .table-striped tbody tr:nth-of-type(odd) {
+    background-color: var(--dm-overlay);
+}

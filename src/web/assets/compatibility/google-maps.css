@@ -1,0 +1,31 @@
+/* Google renders autocomplete under body and sets its warning colors inline. */
+:root[data-dark-mode="dark"] body:has([data-gm-address-root]) > .pac-container:has(.dismissButton) {
+    background-color: var(--dm-overlay);
+    border-color: var(--dm-border);
+}
+
+:root[data-dark-mode="dark"] :is(
+    [data-gm-address-root] [data-role="map"],
+    body:has([data-gm-address-root]) > .pac-container
+) div:has(> table .dismissButton) {
+    background-color: var(--dm-overlay) !important;
+    box-shadow: var(--menu-shadow);
+
+    & > div > span {
+        color: var(--dm-heading) !important;
+    }
+
+    & > table a {
+        color: var(--dm-link) !important;
+    }
+
+    & .dismissButton {
+        background-color: var(--dm-raised) !important;
+        border-color: var(--dm-border) !important;
+        color: var(--dm-heading) !important;
+    }
+
+    & .dismissButton:hover {
+        background-color: var(--dm-hover) !important;
+    }
+}

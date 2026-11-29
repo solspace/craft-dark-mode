@@ -1,0 +1,16 @@
+:root[data-dark-mode="dark"] .oembed-header {
+    background-color: var(--dm-raised);
+    color: var(--dm-heading);
+}
+
+:root[data-dark-mode="dark"] .oembed-header:hover {
+    background-color: var(--dm-hover);
+}
+
+:root[data-dark-mode="dark"] .oembed-header > p.fullwidth {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0;
+}

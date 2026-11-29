@@ -1,11 +1,12 @@
 (() => {
     'use strict';
-    // Plugin Kit's editable table has one fixed light action-cell background
-    // inside its shadow root. Keep this shim limited to Table Maker tables.
+    // Plugin Kit's editable tables have a fixed light action-cell background
+    // inside their shadow roots.
     const styles = new Set();
     const seen = new WeakSet();
     const watched = new WeakSet();
-    const selector = '.tablemaker-field pk-editable-table, .tm-columns-schema-dialog pk-editable-table, .tm-options-dialog pk-editable-table';
+    const buttonBoxSelector = 'pk-editable-table:is(.buttonbox-appearance__table, [data-bb-table], [data-actions-table])';
+    const selector = '.tablemaker-field pk-editable-table, .tm-columns-schema-dialog pk-editable-table, .tm-options-dialog pk-editable-table, ' + buttonBoxSelector;
 
     function sync() {
         const dark = document.documentElement.dataset.darkMode === 'dark';
@@ -54,7 +55,7 @@
     // Dialogs announce their own lifecycle; no document observer or polling.
     document.addEventListener('pk-show', attach, true);
     document.addEventListener('focusin', event => {
-        if (event.target.closest?.('.tablemaker-field, .tm-columns-schema-dialog, .tm-options-dialog')) attach();
+        if (event.target.closest?.('.tablemaker-field, .tm-columns-schema-dialog, .tm-options-dialog, ' + buttonBoxSelector)) attach();
     });
     customElements.whenDefined('pk-editable-table').then(mount);
     window.addEventListener('load', mount, { once: true });

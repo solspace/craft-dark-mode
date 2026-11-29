@@ -35,7 +35,28 @@ final class Plugin extends BasePlugin
             if ($request->getIsConsoleRequest() || !$request->getIsCpRequest()) {
                 return;
             }
-            Craft::$app->getView()->hook('cp.layouts.base', function(array &$context): string {
+            $view = Craft::$app->getView();
+            if ($request->getActionSegments() === ['debug', 'default', 'view']
+                && in_array($request->getQueryParam('panel'), ['elements', 'eager-loading'], true)
+                && Craft::$app->getPlugins()->isPluginEnabled('elements-panel')
+            ) {
+                // Yii renders these panels with its own layout, outside Craft's CP hook.
+                $view->on(View::EVENT_BEGIN_PAGE, function() use ($view): void {
+                    $user = Craft::$app->getUser()->getIdentity();
+                    if ($user === null) {
+                        return;
+                    }
+                    $assets = $view->getAssetManager();
+                    $view->registerCssFile($assets->getPublishedUrl(__DIR__ . '/web/assets', true, 'dark-mode.css'));
+                    $view->registerCssFile($assets->getPublishedUrl(__DIR__ . '/web/assets', true, 'compatibility/elements-panel.css'));
+                    $this->registerBootstrap($view, [
+                        'mode' => $user->getPreference(self::PREFERENCE, 'auto'),
+                        'storageKey' => $this->storageKey($user->uid),
+                        'authenticated' => true,
+                    ]);
+                });
+            }
+            $view->hook('cp.layouts.base', function(array &$context): string {
                 $view = Craft::$app->getView();
                 $user = Craft::$app->getUser()->getIdentity();
                 $mode = $user?->getPreference(self::PREFERENCE, 'auto') ?? 'auto';
@@ -46,7 +67,7 @@ final class Plugin extends BasePlugin
                 $developerTools = $user !== null
                     && Craft::$app->getConfig()->getGeneral()->devMode
                     && filter_var(App::env('DARK_MODE_ENABLE_COMPARISON'), FILTER_VALIDATE_BOOLEAN);
-                $config = Json::htmlEncode([
+                $config = [
                     'developerTools' => $developerTools,
                     'comparisonLabels' => $developerTools ? [
                         'compare' => Craft::t('darkmode', 'Compare appearance'),
@@ -57,7 +78,7 @@ final class Plugin extends BasePlugin
                     ] : null,
                     'mode' => $mode,
                     // Storage is scoped to this installation AND user (never just hostname).
-                    'storageKey' => 'craft-dark-mode:' . sha1(UrlHelper::cpUrl()) . ':' . ($user?->uid ?? 'guest'),
+                    'storageKey' => $this->storageKey($user?->uid),
                     'authenticated' => $user !== null,
                     'saveAction' => 'darkmode/preferences/save',
                     'labels' => array_combine(
@@ -68,7 +89,7 @@ final class Plugin extends BasePlugin
                             'Could not save. Your appearance is applied in this tab.', 'Retry',
                         ]),
                     ),
-                ]);
+                ];
 
                 $view->registerAssetBundle(DarkModeAsset::class);
                 if ($developerTools) {
@@ -81,9 +102,20 @@ final class Plugin extends BasePlugin
                 }
                 // Runs in the head before the first body paint. The authenticated server
                 // preference wins over browser caches, so account changes are respected.
-                $view->registerJs("window.CraftDarkModeConfig = $config;\n" . file_get_contents(__DIR__ . '/web/assets/bootstrap.js'), View::POS_HEAD, 'dark-mode-bootstrap');
+                $this->registerBootstrap($view, $config);
                 return '';
             });
         });
+    }
+
+    private function storageKey(?string $uid): string
+    {
+        return 'craft-dark-mode:' . sha1(UrlHelper::cpUrl()) . ':' . ($uid ?? 'guest');
+    }
+
+    private function registerBootstrap(View $view, array $config): void
+    {
+        $config = Json::htmlEncode($config);
+        $view->registerJs("window.CraftDarkModeConfig = $config;\n" . file_get_contents(__DIR__ . '/web/assets/bootstrap.js'), View::POS_HEAD, 'dark-mode-bootstrap');
     }
 }

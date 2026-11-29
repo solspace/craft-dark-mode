@@ -1,0 +1,17 @@
+:root[data-dark-mode="dark"] .translate-table .message-text > .language-label {
+    background-color: var(--dm-hover);
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] #count-container > .pagination > .page-number.active {
+    background-color: var(--dm-selected);
+    color: var(--dm-heading);
+}
+
+:root[data-dark-mode="dark"] table.data.translate-table tr td.modified {
+    background-color: var(--bg-warning);
+}
+
+:root[data-dark-mode="dark"] .translate-table .cell-label {
+    color: var(--dm-muted);
+}

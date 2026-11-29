@@ -1,0 +1,25 @@
+:root[data-dark-mode="dark"] #filter-pane #filter-spinner {
+    background-color: color-mix(in srgb, var(--dm-surface) 85%, transparent);
+}
+
+:root[data-dark-mode="dark"] #filters .filter-yes {
+    color: var(--fg-success);
+}
+
+:root[data-dark-mode="dark"] #filters .filter-no {
+    color: var(--fg-error);
+}
+
+:root[data-dark-mode="dark"] #filters .filter-ignore {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+:root[data-dark-mode="dark"] #filters .filter-ignore .status {
+    display: block;
+    inline-size: 8px;
+    block-size: 8px;
+    border: 1px solid var(--dm-muted);
+    border-radius: 50%;
+}

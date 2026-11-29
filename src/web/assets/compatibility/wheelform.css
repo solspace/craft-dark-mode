@@ -1,0 +1,55 @@
+:root[data-dark-mode="dark"] #wheelform-app #sidebar {
+    background-color: var(--dm-canvas);
+}
+
+:root[data-dark-mode="dark"] #wheelform-app :is(#wheelform-content, .wheelform-field) {
+    background-color: var(--dm-surface);
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] #wheelform-app :is(.wheelform-field, .wheelform-collapsable, .field-container, .list-wrapper-item) {
+    border-color: var(--dm-border);
+}
+
+:root[data-dark-mode="dark"] #wheelform-app :is(.field-details, .field-type, .wheelform-collapsable > a) {
+    background-color: var(--dm-raised);
+}
+
+:root[data-dark-mode="dark"] #wheelform-app .wheelform-collapsable > a {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+:root[data-dark-mode="dark"] #wheelform-app .wheelform-collapsable > a:hover {
+    background-color: var(--dm-hover);
+}
+
+:root[data-dark-mode="dark"] #wheelform-app :is(.form-settings .heading, .field-details > a) {
+    color: var(--dm-heading);
+}
+
+:root[data-dark-mode="dark"] #wheelform-app :is(.form-settings .instructions, .form-field-add, .form-field-rm) {
+    color: var(--dm-muted);
+}
+
+:root[data-dark-mode="dark"] #wheelform-app .wheelform-field :is(
+    .new-option,
+    .field-content > .row > .col > input[type="text"]:not(.text)
+) {
+    background-color: transparent;
+}
+
+:root[data-dark-mode="dark"] #wheelform-app a:has(> :is(.fa-toggle-on, .fa-toggle-off)) {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Wheel Form sets its switch colors inline. */
+:root[data-dark-mode="dark"] #wheelform-app .fa-toggle-on {
+    color: var(--fg-success) !important;
+}
+
+:root[data-dark-mode="dark"] #wheelform-app .fa-toggle-off {
+    color: var(--dm-muted) !important;
+}

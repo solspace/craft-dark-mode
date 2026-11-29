@@ -1,0 +1,21 @@
+:root[data-dark-mode="dark"] .io-field-display-wrapper .io-inline-image-container > svg {
+    --io-measurement-arrow: color-mix(in srgb, var(--dm-muted) 75%, var(--dm-surface));
+}
+
+:root[data-dark-mode="dark"] .io-field-display-wrapper .io-inline-image-container > svg > line[marker-start][marker-end] {
+    stroke: var(--io-measurement-arrow);
+}
+
+:root[data-dark-mode="dark"] .io-field-display-wrapper .io-inline-image-container > svg > marker > polygon {
+    fill: var(--io-measurement-arrow);
+}
+
+/* The first text layer masks the arrow behind the measurement. */
+:root[data-dark-mode="dark"] .io-field-display-wrapper .io-inline-image-container > svg > text[stroke] {
+    fill: var(--dm-surface);
+    stroke: var(--dm-surface);
+}
+
+:root[data-dark-mode="dark"] .io-field-display-wrapper .io-inline-image-container > svg > text:not([stroke]) {
+    fill: var(--dm-heading);
+}

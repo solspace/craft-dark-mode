@@ -1,0 +1,122 @@
+:root[data-dark-mode="dark"] body:has(a.sel[href*="/buttonbox/settings/option-sets"]) pk-state-panel::part(title) {
+    color: var(--dm-heading);
+}
+
+:root[data-dark-mode="dark"] body:has(a.sel[href*="/buttonbox/settings/option-sets"]) pk-state-panel::part(body) {
+    color: var(--dm-muted);
+}
+
+:root[data-dark-mode="dark"] body:has(a.sel[href*="/buttonbox/settings/option-sets"]) pk-state-panel::part(icon) {
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] body:has(a.sel[href*="/buttonbox/settings/option-sets"]) pk-state-panel::part(icon-shell) {
+    background: var(--dm-raised);
+}
+
+:root[data-dark-mode="dark"] pk-editable-table:is(.buttonbox-appearance__table, [data-bb-table], [data-actions-table]) {
+    --pk-color-white: var(--dm-surface);
+    --pk-color-gray-50: var(--dm-raised);
+    --pk-color-gray-100: var(--dm-border-muted);
+    --pk-color-gray-150: var(--dm-border-muted);
+    --pk-color-gray-200: var(--dm-border);
+    --pk-color-gray-300: var(--dm-border);
+    --pk-color-gray-400: var(--dm-muted);
+    --pk-color-gray-500: var(--dm-muted);
+    --pk-color-gray-600: var(--dm-text);
+    --pk-color-gray-700: var(--dm-text);
+    --pk-color-gray-800: var(--dm-heading);
+    --pk-color-slate-50: var(--dm-canvas);
+    --pk-color-slate-100: var(--dm-raised);
+    --pk-color-slate-150: var(--dm-hover);
+    --pk-color-slate-400: var(--dm-border);
+    --pk-color-slate-700: var(--dm-text);
+    --pk-input-bg: var(--input-bg);
+    --pk-input-border-color: var(--input-border-color);
+    --pk-input-placeholder-color: var(--dm-muted);
+    --pk-action-fill: var(--button-bg);
+    --pk-action-fill-hover: var(--button-bg--hover);
+    --pk-action-fill-active: var(--button-bg--active);
+    --pk-action-on: var(--dm-text);
+    --pk-shadow-popup: var(--menu-shadow);
+    --pk-shadow-focus: var(--focus-ring);
+}
+
+:root[data-dark-mode="dark"] pk-image-browser:is([data-bb-visual], [data-action-key])::part(empty) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+:root[data-dark-mode="dark"] .buttonbox-dropdown__select {
+    --pk-color-white: var(--dm-overlay);
+    --pk-color-gray-700: var(--dm-text);
+    --pk-color-slate-100: var(--dm-hover);
+    --pk-shadow-popup: var(--menu-shadow);
+}
+
+:root[data-dark-mode="dark"] .buttonbox-dropdown__select::part(trigger-start),
+:root[data-dark-mode="dark"] .buttonbox-dropdown__option::part(start) {
+    fill: currentColor;
+}
+
+:root[data-dark-mode="dark"] .buttonbox-preset-start {
+    background: var(--dm-overlay);
+}
+
+:root[data-dark-mode="dark"] .buttonbox-preset-dialog {
+    --pk-color-white: var(--dm-overlay);
+    --pk-color-gray-150: var(--dm-border);
+    --pk-color-gray-500: var(--dm-muted);
+    --pk-color-gray-600: var(--dm-text);
+    --pk-color-gray-700: var(--dm-text);
+    --pk-shadow-modal: var(--modal-shadow);
+}
+
+:root[data-dark-mode="dark"] .buttonbox-preset-dialog::part(panel),
+:root[data-dark-mode="dark"] .buttonbox-preset-dialog::part(title) {
+    color: var(--dm-heading);
+}
+
+:root[data-dark-mode="dark"] .buttonbox-preset-dialog::part(header),
+:root[data-dark-mode="dark"] .buttonbox-preset-dialog::part(footer) {
+    background: var(--dm-raised);
+}
+
+:root[data-dark-mode="dark"] .buttonbox-preset-dialog .buttonbox-preset-card {
+    background: var(--dm-surface);
+}
+
+:root[data-dark-mode="dark"] .buttonbox-presentations__sample {
+    --illustration-stroke: var(--dm-muted);
+    --illustration-fill: var(--dm-raised);
+}
+
+:root[data-dark-mode="dark"] .buttonbox-presentations__illustration .buttonbox-presentations__detail {
+    fill: var(--dm-canvas);
+}
+
+:root[data-dark-mode="dark"] .buttonbox-presentations__choice:has(input:checked) .buttonbox-presentations__sample {
+    --illustration-fill: var(--dm-selected);
+    background: var(--dm-selected);
+}
+
+:root[data-dark-mode="dark"] :is(
+    .buttonbox-preview-panel .buttonbox-visual:not(.buttonbox-visual--custom-selection),
+    .buttonbox-position,
+    .buttonbox-width-field--samples
+) {
+    --buttonbox-choice-selected-background: var(--dm-selected);
+}
+
+:root[data-dark-mode="dark"] .buttonbox-width-field--samples .buttonbox-width-field__sample {
+    background: var(--buttonbox-choice-background, var(--dm-canvas));
+}
+
+:root[data-dark-mode="dark"] pk-tooltip[for^="buttonbox-position-option-"]::part(content) {
+    color: var(--dm-heading);
+    background: var(--dm-tooltip-bg);
+}
+
+:root[data-dark-mode="dark"] pk-tooltip[for^="buttonbox-position-option-"]::part(content)::after {
+    background: var(--dm-tooltip-bg);
+}

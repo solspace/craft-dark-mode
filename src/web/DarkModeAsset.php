@@ -12,12 +12,15 @@ final class DarkModeAsset extends AssetBundle
 {
     /** Plugin adapters own their assets, release boundaries, and optional CP sections. */
     private const ADAPTERS = [
+        'buttonbox' => [['css' => ['compatibility/buttonbox.css'], 'js' => ['tablemaker.js']]],
         'commerce' => [['css' => ['commerce.css'], 'js' => ['commerce.js']]],
         'campaign' => [['css' => ['compatibility/campaign.css']]],
         'calendar' => [['css' => ['compatibility/calendar.css'], 'from' => '5.0', 'before' => '6.0']],
         'ckeditor' => [['css' => ['compatibility/ckeditor.css']]],
         'comments' => [['css' => ['compatibility/comments.css'], 'sections' => ['comments']]],
+        'contact-form-extensions' => [['css' => ['compatibility/contact-form-extensions.css']]],
         'cp-nav' => [['css' => ['compatibility/cp-nav.css'], 'js' => ['cp-nav.js'], 'from' => '6.0', 'before' => '7.0', 'sections' => ['cp-nav']]],
+        'elements-panel' => [['css' => ['compatibility/elements-panel.css']]],
         'feed-me' => [['css' => ['compatibility/feed-me.css']]],
         'field-manager' => [['css' => ['compatibility/field-manager.css']]],
         'formie' => [['css' => ['compatibility/formie.css'], 'js' => ['formie.js']]],
@@ -36,12 +39,16 @@ final class DarkModeAsset extends AssetBundle
             ],
             ['js' => ['freeform-legacy-charts.js'], 'from' => '5.0', 'before' => '5.18'],
         ],
+        'google-maps' => [['css' => ['compatibility/google-maps.css']]],
         'hyper' => [['css' => ['compatibility/hyper.css']]],
         'icon-picker' => [['css' => ['compatibility/icon-picker.css']]],
+        'image-optimize' => [['css' => ['compatibility/image-optimize.css']]],
         'navigation' => [['css' => ['compatibility/navigation.css'], 'js' => ['navigation.js']]],
         'neo' => [['css' => ['compatibility/neo.css']]],
+        'oembed' => [['css' => ['compatibility/oembed.css']]],
         'prism' => [['css' => ['compatibility/prism.css']]],
         'seo' => [['css' => ['compatibility/seo.css']]],
+        'seo-fields' => [['css' => ['compatibility/seo-fields.css']]],
         'seomatic' => [['css' => ['compatibility/seomatic.css']]],
         'sherlock' => [['css' => ['compatibility/sherlock.css'], 'sections' => ['sherlock']]],
         'simplemap' => [
@@ -52,9 +59,12 @@ final class DarkModeAsset extends AssetBundle
             ['css' => ['compatibility/maps-settings.css'], 'sections' => ['maps', 'settings']],
         ],
         'tablemaker' => [['css' => ['compatibility/tablemaker.css'], 'js' => ['tablemaker.js']]],
+        'translations-admin' => [['css' => ['compatibility/translations-admin.css'], 'sections' => ['translations-admin']]],
         'sprig' => [['css' => ['compatibility/sprig.css']]],
         'retour' => [['css' => ['compatibility/retour.css']]],
         'vizy' => [['css' => ['compatibility/vizy.css'], 'js' => ['vizy.js']]],
+        'webhooks' => [['css' => ['compatibility/webhooks.css'], 'sections' => ['webhooks']]],
+        'wheelform' => [['css' => ['compatibility/wheelform.css'], 'sections' => ['wheelform']]],
         'wishlist' => [['css' => ['compatibility/wishlist.css'], 'sections' => ['wishlist']]],
         'workflow' => [['css' => ['compatibility/workflow.css']]],
     ];
@@ -84,6 +94,7 @@ final class DarkModeAsset extends AssetBundle
         }
         // Verbb shares its footer component across several plugins.
         $this->css[] = 'compatibility/verbb.css';
+        $this->js = array_values(array_unique($this->js));
         parent::init();
     }
 

@@ -1,0 +1,62 @@
+:root[data-dark-mode="dark"] .seofields-tabs {
+    border-color: var(--dm-border);
+}
+
+:root[data-dark-mode="dark"] .seofields-tabs > .seofields-tab + label {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--dm-border);
+    border-block-end: 0;
+    background-color: var(--dm-raised);
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] .seofields-tabs > .seofields-tab + label:hover {
+    background-color: var(--dm-hover);
+}
+
+:root[data-dark-mode="dark"] .seofields-tabs > input.seofields-tab:checked + label {
+    padding: 0.5rem 1rem;
+    border-color: var(--dm-border);
+    background-color: var(--dm-surface);
+    box-shadow: inset 0 2px var(--dm-link);
+    color: var(--dm-heading);
+}
+
+:root[data-dark-mode="dark"] .seofields-tabs > .seofields-tab-content {
+    border-color: var(--dm-border);
+    background-color: var(--dm-surface);
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] .seofields-tabs :is(.seofields-google-result, .fb-preview) {
+    background-color: var(--dm-overlay);
+    box-shadow: inset 0 0 0 1px var(--dm-border);
+}
+
+:root[data-dark-mode="dark"] .seofields-tabs .seofields-google-result__headline {
+    color: var(--dm-link);
+}
+
+:root[data-dark-mode="dark"] .seofields-tabs .seofields-google-result__link {
+    color: var(--fg-success);
+}
+
+:root[data-dark-mode="dark"] .seofields-tabs .fb-og-title {
+    color: var(--dm-heading);
+}
+
+:root[data-dark-mode="dark"] .seofields-tabs :is(.seofields-google-result__description, .fb-url, .fb-og-description) {
+    color: var(--dm-muted);
+}
+
+/* The plugin's tab-label rule also matches Craft's selected asset caption. */
+:root[data-dark-mode="dark"] .seofields-tabs .seo-fields-facebook-image .element .label {
+    padding: 0;
+    background: transparent;
+}
+
+:root[data-dark-mode="dark"] .seo-introduction {
+    background-color: var(--bg-success);
+    border-color: var(--border-success);
+    color: var(--dm-text);
+}
