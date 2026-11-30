@@ -17,7 +17,10 @@ final class DarkModeAsset extends AssetBundle
         'campaign' => [['css' => ['compatibility/campaign.css']]],
         'calendar' => [['css' => ['compatibility/calendar.css'], 'from' => '5.0', 'before' => '6.0']],
         'ckeditor' => [['css' => ['compatibility/ckeditor.css']]],
-        'comments' => [['css' => ['compatibility/comments.css'], 'sections' => ['comments']]],
+        'comments' => [
+            ['css' => ['compatibility/comments.css'], 'sections' => ['comments'], 'from' => '3.0', 'before' => '4.0'],
+            ['css' => ['compatibility/comments-4.css'], 'sections' => ['comments'], 'from' => '4.0', 'before' => '5.0'],
+        ],
         'contact-form-extensions' => [['css' => ['compatibility/contact-form-extensions.css']]],
         'cp-nav' => [['css' => ['compatibility/cp-nav.css'], 'js' => ['cp-nav.js'], 'from' => '6.0', 'before' => '7.0', 'sections' => ['cp-nav']]],
         'elements-panel' => [['css' => ['compatibility/elements-panel.css']]],

@@ -1,0 +1,119 @@
+:root[data-dark-mode="dark"] {
+    --comments-warn: var(--fg-warning);
+    --comments-warn-soft: var(--bg-warning);
+    --comments-bad: var(--fg-error);
+    --comments-bad-soft: var(--bg-error);
+}
+
+:root[data-dark-mode="dark"] :is(#comments-commenters-table, .comments-index-toolbar, .comments-review-dialog) {
+    --pk-color-white: var(--dm-surface);
+    --pk-color-gray-50: var(--dm-canvas);
+    --pk-color-gray-100: var(--dm-raised);
+    --pk-color-gray-150: var(--dm-border-muted);
+    --pk-color-gray-200: var(--dm-border-muted);
+    --pk-color-gray-300: var(--dm-border);
+    --pk-color-gray-400: var(--dm-muted);
+    --pk-color-gray-500: var(--dm-muted);
+    --pk-color-gray-550: var(--dm-muted);
+    --pk-color-gray-600: var(--dm-text);
+    --pk-color-gray-700: var(--dm-text);
+    --pk-color-gray-800: var(--dm-heading);
+    --pk-color-gray-900: var(--dm-heading);
+    --pk-color-gray-1000: var(--dm-heading);
+    --pk-color-slate-50: var(--dm-canvas);
+    --pk-color-slate-100: var(--dm-raised);
+    --pk-color-slate-150: var(--dm-hover);
+    --pk-color-slate-200: var(--dm-border-muted);
+    --pk-color-slate-250: var(--dm-raised);
+    --pk-color-slate-300: var(--dm-hover);
+    --pk-color-slate-400: var(--dm-selected);
+    --pk-color-slate-700: var(--dm-text);
+    --pk-input-bg: var(--input-bg);
+    --pk-input-border-color: var(--input-border-color);
+    --pk-input-placeholder-color: var(--dm-muted);
+    --pk-input-focus-shadow: var(--focus-ring);
+    --pk-action-fill: var(--button-bg);
+    --pk-action-fill-hover: var(--button-bg--hover);
+    --pk-action-fill-active: var(--button-bg--active);
+    --pk-action-on: var(--dm-text);
+    --pk-shadow-focus: var(--focus-ring);
+    --pk-shadow-popup: var(--menu-shadow);
+    --pk-shadow-modal: var(--modal-shadow);
+}
+
+:root[data-dark-mode="dark"] #comments-commenters-table {
+    --white: var(--dm-raised);
+    --amber-700: var(--fg-warning);
+}
+
+:root[data-dark-mode="dark"] .comments-review-notice[variant="warning"] {
+    --pk-color-amber-50: var(--bg-warning);
+    --pk-color-amber-300: var(--border-warning);
+    --pk-color-amber-600: var(--fg-warning);
+    --pk-color-amber-800: var(--fg-warning);
+}
+
+:root[data-dark-mode="dark"] .comments-review-notice[variant="error"] {
+    --pk-color-red-50: var(--bg-error);
+    --pk-color-red-300: var(--border-error);
+    --pk-color-red-600: var(--fg-error);
+    --pk-color-red-800: var(--fg-error);
+}
+
+:root[data-dark-mode="dark"] .comments-review-notice[variant="neutral"] {
+    --pk-color-gray-50: var(--dm-overlay);
+    --pk-color-gray-300: var(--dm-border-muted);
+    --pk-color-gray-600: var(--dm-muted);
+    --pk-color-gray-800: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] .comments-review-dialog::part(header),
+:root[data-dark-mode="dark"] .comments-review-dialog::part(footer) {
+    background-color: var(--dm-raised);
+    border-color: var(--dm-border-muted);
+}
+
+:root[data-dark-mode="dark"] :is(.comments-avatar.comments-avatar--guest, .comments-timeline__chip--open, .comments-review-option.sel) {
+    background-color: var(--dm-raised);
+}
+
+:root[data-dark-mode="dark"] :is(.comments-reason--edited, .comments-reason--moderator) {
+    background-color: var(--bg-notice);
+    color: var(--fg-notice);
+}
+
+:root[data-dark-mode="dark"] :is(.comments-reason--protection, .comments-reason--keyword, .comments-timeline__chip--violet) {
+    background-color: color-mix(in srgb, var(--violet-400) 16%, transparent);
+    color: var(--violet-300);
+}
+
+:root[data-dark-mode="dark"] .comments-timeline__chip--teal {
+    background-color: var(--bg-success);
+    color: var(--fg-success);
+}
+
+:root[data-dark-mode="dark"] .comments-timeline__item--blue {
+    --tone: var(--fg-notice);
+    --tone-soft: var(--bg-notice);
+}
+
+:root[data-dark-mode="dark"] .comments-timeline__item--teal {
+    --tone: var(--fg-success);
+    --tone-soft: var(--bg-success);
+}
+
+:root[data-dark-mode="dark"] .comments-timeline__item--violet {
+    --tone: var(--violet-300);
+    --tone-soft: color-mix(in srgb, var(--violet-400) 16%, transparent);
+}
+
+:root[data-dark-mode="dark"] .comments-timeline__item--note {
+    --tone: var(--fg-warning);
+    --tone-soft: var(--bg-warning);
+}
+
+:root[data-dark-mode="dark"] .comments-timeline__note {
+    background-color: var(--bg-warning);
+    border-color: var(--border-warning);
+    color: var(--dm-text);
+}

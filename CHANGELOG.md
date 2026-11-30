@@ -1,12 +1,14 @@
 # Changelog
 
-## 1.0.4 (Unreleased)
+## 1.0.4 - Unreleased
 
 ### Added
-- Checked dark-mode compatibility for Button Box, Cloner, Contact Form Extensions, Elements Panel, Google Maps, HOMM XML Sitemap, ImageOptimize, oEmbed, Redirect Manager, SEO Fields, Smith, Translations Admin, Webhooks, and Wheel Form.
+- Verified dark-mode compatibility for Button Box, Cloner, Contact Form Extensions, Elements Panel, Google Maps, HOMM XML Sitemap, ImageOptimize, oEmbed, Redirect Manager, SEO Fields, Smith, Translations Admin, Webhooks, and Wheel Form.
+- Added dark-mode support for Comments 4, including moderation alerts, the Commenters table, review dialogs, and the Activity timeline.
 
 ### Fixed
 - Improved dark-mode contrast in plugin editors, previews, and dialogs, including Button Box tables, ImageOptimize measurements, Elements Panel debugger screens, and Webhooks filters.
+- Fixed light inputs and nested rows on Field Manager's import review screen.
 
 ## 1.0.3 - 2026-11-18
 

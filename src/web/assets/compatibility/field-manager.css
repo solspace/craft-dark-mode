@@ -13,3 +13,27 @@
 :root[data-dark-mode="dark"] #fieldmanager .group a:hover {
     color: var(--dm-link);
 }
+
+:root[data-dark-mode="dark"] #fieldmapping .textarea input.text {
+    background-color: var(--input-bg);
+    border-color: var(--input-border-color);
+}
+
+:root[data-dark-mode="dark"] #fieldmapping tbody td:not(.textarea) {
+    vertical-align: middle;
+}
+
+/* Field Manager forces a light background on nested import rows. */
+:root[data-dark-mode="dark"] #fieldmapping :is(.row-blocktype, .row-blocktype-field) > td {
+    background-color: var(--dm-overlay) !important;
+}
+
+:root[data-dark-mode="dark"] #fieldmapping .row-blocktype-field .textarea input[readonly] {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--dm-muted);
+}
+
+:root[data-dark-mode="dark"] #fieldmapping .textarea.has-error .errors {
+    color: var(--fg-error);
+}
