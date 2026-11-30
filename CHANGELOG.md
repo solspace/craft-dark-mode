@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.4 - Unreleased
+## 1.0.4 - 2026-11-29
 
 ### Added
 - Verified dark-mode compatibility for Button Box, Cloner, Contact Form Extensions, Elements Panel, Google Maps, HOMM XML Sitemap, ImageOptimize, oEmbed, Redirect Manager, SEO Fields, Smith, Translations Admin, Webhooks, and Wheel Form.
