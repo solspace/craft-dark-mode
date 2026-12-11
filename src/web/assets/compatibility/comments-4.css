@@ -73,6 +73,28 @@
     border-color: var(--dm-border-muted);
 }
 
+/* Match the toolbar paint behind the rounded clip to avoid a pale fringe. */
+:root[data-dark-mode="dark"] .comments-appearance__preview > pk-browser-frame::part(base) {
+    background-color: var(--dm-raised);
+    box-shadow: 0 0 0 1px var(--dm-border-muted);
+}
+
+:root[data-dark-mode="dark"] .comments-appearance__preview > pk-browser-frame::part(bar) {
+    --pk-browser-frame-bar-background: var(--dm-raised);
+    --pk-color-gray-150: var(--dm-border-muted);
+    --pk-color-gray-300: var(--dm-muted);
+    --pk-color-gray-500: var(--dm-text);
+    --pk-color-gray-700: var(--dm-heading);
+    --pk-color-gray-800: var(--dm-heading);
+    --pk-color-white: var(--dm-selected);
+    --pk-shadow-focus: var(--focus-ring);
+}
+
+:root[data-dark-mode="dark"] .comments-appearance__preview > pk-browser-frame::part(viewport) {
+    --pk-color-gray-100: var(--dm-canvas);
+    --pk-color-gray-200: var(--dm-border);
+}
+
 :root[data-dark-mode="dark"] :is(.comments-avatar.comments-avatar--guest, .comments-timeline__chip--open, .comments-review-option.sel) {
     background-color: var(--dm-raised);
 }

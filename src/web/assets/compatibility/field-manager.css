@@ -19,8 +19,14 @@
     border-color: var(--input-border-color);
 }
 
-:root[data-dark-mode="dark"] #fieldmapping tbody td:not(.textarea) {
+:root[data-dark-mode="dark"] #fieldmapping tbody tr:not(:has(> .textarea.has-error)) > td:not(.textarea) {
     vertical-align: middle;
+}
+
+/* Match the text cells' top padding when the error makes the row taller. */
+:root[data-dark-mode="dark"] #fieldmapping tbody tr:has(> .textarea.has-error) > td.thin {
+    vertical-align: top;
+    padding-block-start: 6px;
 }
 
 /* Field Manager forces a light background on nested import rows. */

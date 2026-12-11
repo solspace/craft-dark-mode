@@ -1,5 +1,5 @@
-/* Commerce 5's official CP source still contains literal light colors in its
-   Vue order editor. Scope these adapters to its native commerceordersedit body
+/* Commerce 5's order editor includes controls that bypass Craft's default styles.
+   Scope these adapters to its native commerceordersedit body
    class. Core element indexes inherit Craft's tokens/components automatically.
    Uploaded customer photos and storefront previews retain their own colors. */
 :root[data-dark-mode="dark"] .commerceordersindex table.data a.label-link {
@@ -14,6 +14,26 @@
 /* Keep Commerce's temporary new-item feedback on a dark surface. */
 :root[data-dark-mode="dark"] .commerceordersedit .line-item-bg.highlight-line-item:not(.error-bg) {
     background-color: var(--dm-selected);
+}
+
+/* Commerce supplies its own class in place of Craft's .text class. */
+:root[data-dark-mode="dark"] .commerceordersedit .modal input.fulfillment-quantity {
+    box-sizing: border-box;
+    min-height: var(--input-height);
+    padding-block: 6px;
+    padding-inline: 9px;
+    background-color: var(--input-bg);
+    background-clip: padding-box;
+    border: var(--input-border);
+    border-radius: var(--input-border-radius);
+    color: var(--text-color);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+:root[data-dark-mode="dark"] .commerceordersedit .modal input.fulfillment-quantity::placeholder {
+    color: var(--light-text-color);
+    opacity: 1;
 }
 
 :root[data-dark-mode="dark"] .commerceordersedit {

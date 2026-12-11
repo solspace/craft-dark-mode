@@ -4,19 +4,23 @@ import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 
 const source = readFileSync(new URL('../src/web/assets/formie.js', import.meta.url), 'utf8');
-function setup({ ready = true } = {}) {
+function setup({ ready = true, report = false } = {}) {
     const events = new Map();
     const observations = [];
     const styles = [];
     const components = [];
     const frames = [];
     const shadow = {
+        canvas: null,
         authoredContent: '<p style="color:red">Sample</p>',
-        querySelector() { return styles[0]; },
+        querySelector(selector) { return selector.startsWith('canvas') ? this.canvas : styles[0]; },
         append(style) { styles.push(style); },
         querySelectorAll(selector) { return selector.includes('iframe') ? frames : components; },
     };
-    const host = { shadowRoot: ready ? shadow : null };
+    const host = {
+        shadowRoot: ready ? shadow : null,
+        matches(selector) { return report && selector.includes('.formie-reports-dashboard'); },
+    };
     const document = {
         documentElement: { dataset: { darkMode: 'dark' } },
         readyState: 'complete',
@@ -35,6 +39,45 @@ function setup({ ready = true } = {}) {
     });
     return { document, host, shadow, styles, events, observations, components, frames };
 }
+
+test('Formie report ticks follow appearance and redraw after a late chart mount', async () => {
+    const app = setup({ report: true });
+    const nativeTick = { color: '#6B7280', strokeColor: '#fff', strokeWidth: 3 };
+    const canvas = { isConnected: true };
+    const chart = {
+        canvas,
+        config: { plugins: [{ id: 'reportChartLoading' }] },
+        updates: 0,
+        update(mode) {
+            assert.equal(mode, 'none');
+            this.updates++;
+            this.ticks = { x: { ...nativeTick }, y: { ...nativeTick } };
+            this.scales = {
+                x: { getLabelItems: () => [{ options: this.ticks.x }] },
+                y: { getLabelItems: () => [{ options: this.ticks.y }] },
+            };
+            for (const plugin of this.config.plugins) plugin.afterLayout?.(this);
+        },
+    };
+    canvas.__reactFiber$example = { return: { ref: { current: chart } } };
+    app.shadow.canvas = canvas;
+    const observer = app.observations[0].observer;
+    observer.callback();
+    observer.callback();
+    await Promise.resolve();
+    assert.equal(chart.updates, 1);
+    assert.equal(chart.config.plugins.length, 2);
+    for (const tick of Object.values(chart.ticks)) {
+        assert.deepEqual(tick, { color: '#c9d1d9', strokeColor: '#161b22', strokeWidth: 3 });
+    }
+    app.document.documentElement.dataset.darkMode = 'light';
+    app.events.get('craft-dark-mode:change')();
+    assert.deepEqual(chart.ticks, { x: nativeTick, y: nativeTick });
+
+    chart.config.plugins[1].afterDestroy(chart);
+    app.events.get('craft-dark-mode:change')();
+    assert.equal(chart.updates, 2);
+});
 
 test('Formie shadow chrome follows appearance without replacing authored content', () => {
     const app = setup();

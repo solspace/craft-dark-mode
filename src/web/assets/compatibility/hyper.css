@@ -106,3 +106,12 @@
 :root[data-dark-mode="dark"] .hyper-link :is(.hyper-header-type-chevron, .hyper-header-tab-chevron, .hyper-header-actions .hyper-menu-icon) {
     color: inherit;
 }
+
+:root[data-dark-mode="dark"] .hyper-header-settings-menu > pk-dropdown-item[data-hyper-action="delete"] {
+    --pk-color-error: var(--fg-error);
+}
+
+:root[data-dark-mode="dark"] .hyper-header-settings-menu > pk-dropdown-item[data-hyper-action="delete"] > pk-icon[slot="start"] {
+    background-color: currentColor;
+    mask: url("hyper-trash.svg") center / contain no-repeat;
+}

@@ -1,11 +1,13 @@
 (() => {
     'use strict';
     const selector = '.formie-defaults, .formie-field-palette, .formie-form-builder, .formie-reports-dashboard, .formie-reports-editor, .formie-reports-viewer, [id^="formie-send-notification-"], [id^="formie-resend-"], [id^="formie-submission-export-"]';
+    const reportSelector = '.formie-reports-dashboard, .formie-reports-viewer';
     const roots = new Map();
     const watched = new WeakSet();
     const componentRoots = new WeakSet();
     const previewFrames = new WeakSet();
     const previewStyles = new Map();
+    const reportCharts = new Set();
     // These are Plugin Kit's public component parts and Formie's dialog chrome.
     // Authored field content is preserved; email preview defaults are themed separately.
     const darkStyles = `
@@ -190,6 +192,10 @@
         pk-popover[flush] [aria-roledescription="draggable"] { background: transparent; border-color: transparent; }
         pk-popover[flush] > .grid > .bg-gray-50 { background: var(--dm-surface); }
         pk-popover[flush] > .grid > [class~="border-gray-200"] { border-color: var(--dm-border-muted); }
+        :host(:is(${reportSelector})) pk-date-picker::part(popup) {
+            background: var(--dm-raised);
+            outline: 1px solid var(--dm-border);
+        }
         .formie-report-table thead th { background: var(--dm-canvas); border-bottom: 1px solid var(--dm-border-muted); }
         .formie-report-table thead th.is-sorted { background: var(--dm-raised); }
         .formie-report-table > tbody > tr:not(.sel, .selected, .disabled, [aria-selected="true"]):hover > :is(th, td) { background: var(--dm-row-hover); }
@@ -312,7 +318,45 @@
         }
     }
 
-    function mountNested(root) {
+    const reportChartTheme = {
+        id: 'craftDarkModeFormieReport',
+        afterLayout(chart) {
+            reportCharts.add(chart);
+            if (document.documentElement.dataset.darkMode !== 'dark') return;
+            const theme = getComputedStyle(chart.canvas);
+            const color = theme.getPropertyValue('--dm-text').trim();
+            const surface = theme.getPropertyValue('--dm-surface').trim();
+            for (const axis of ['x', 'y']) {
+                for (const { options } of chart.scales[axis]?.getLabelItems?.() ?? []) {
+                    options.color = color;
+                    options.strokeColor = surface;
+                }
+            }
+        },
+        afterDestroy(chart) {
+            reportCharts.delete(chart);
+        },
+    };
+
+    function mountReportChart(root) {
+        const canvas = root.querySelector('canvas[role="img"]');
+        if (!canvas) return;
+        // Formie bundles Chart.js privately. Its chart wrapper forwards the instance
+        // to a React ref, which we can read to attach a plugin to this report alone.
+        const key = Object.keys(canvas).find(name => name.startsWith('__reactFiber$'));
+        for (let fiber = canvas[key]; fiber; fiber = fiber.return) {
+            const chart = fiber.ref?.current;
+            if (chart?.canvas !== canvas || !Array.isArray(chart.config?.plugins)) continue;
+            if (!chart.config.plugins.some(plugin => plugin.id === 'reportChartLoading')) return;
+            if (chart.config.plugins.includes(reportChartTheme)) return;
+            chart.config.plugins.push(reportChartTheme);
+            chart.update('none');
+            return;
+        }
+    }
+
+    function mountNested(root, isReportViewer) {
+        if (isReportViewer) mountReportChart(root);
         watchEmailPreviews(root);
         for (const element of root.querySelectorAll?.('pk-tiptap-editor, pk-tiptap-input, pk-editable-table, pk-code-editor') ?? []) {
             const nested = element.shadowRoot;
@@ -338,11 +382,12 @@
         roots.set(style, { dark: darkStyles, light: '' });
         if (!componentRoots.has(root)) {
             componentRoots.add(root);
+            const isReportViewer = host.matches?.(reportSelector);
             // React mounts field dialogs and their nested Lit components on demand.
             // Watch only this isolated Formie root, never the page or editor content.
-            const observer = new MutationObserver(() => queueMicrotask(() => mountNested(root)));
+            const observer = new MutationObserver(() => queueMicrotask(() => mountNested(root, isReportViewer)));
             observer.observe(root, { childList: true, subtree: true });
-            mountNested(root);
+            mountNested(root, isReportViewer);
         }
         sync();
         return true;
@@ -362,7 +407,13 @@
         }
     }
 
-    document.addEventListener('craft-dark-mode:change', sync);
+    document.addEventListener('craft-dark-mode:change', () => {
+        sync();
+        for (const chart of reportCharts) {
+            if (chart.canvas?.isConnected) chart.update('none');
+            else reportCharts.delete(chart);
+        }
+    });
     function attachDialog(event) {
         // Standalone notification dialogs mount after a dynamic import.
         const host = event.target;

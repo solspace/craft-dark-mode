@@ -1,5 +1,5 @@
-/* Table Maker: Plugin Kit tokens stay on its field and dialog hosts. */
-:root[data-dark-mode="dark"] :is(.tablemaker-field, .tm-field-heading, .tm-toolbar, .tm-columns-schema-dialog, .tm-options-dialog, .tm-richtext-dialog) {
+/* Merge Cells uses Table Maker's options body without a class on the dialog host. */
+:root[data-dark-mode="dark"] :is(.tablemaker-field, .tm-field-heading, .tm-toolbar, .tm-columns-schema-dialog, .tm-options-dialog, .tm-richtext-dialog, pk-dialog:has(> .tm-options-dialog-body)) {
     --pk-color-link: var(--dm-link);
     --pk-color-white: var(--dm-surface);
     --pk-color-slate-50: var(--dm-canvas);
@@ -42,16 +42,16 @@
     --pk-color-sky-600: var(--dm-link);
 }
 
-:root[data-dark-mode="dark"] :is(.tm-columns-schema-dialog, .tm-options-dialog, .tm-richtext-dialog)::part(panel) {
+:root[data-dark-mode="dark"] :is(.tm-columns-schema-dialog, .tm-options-dialog, .tm-richtext-dialog, pk-dialog:has(> .tm-options-dialog-body))::part(panel) {
     background: var(--dm-overlay);
     color: var(--dm-text);
     border-color: var(--dm-border);
 }
-:root[data-dark-mode="dark"] :is(.tm-columns-schema-dialog, .tm-options-dialog, .tm-richtext-dialog)::part(panel)::backdrop {
+:root[data-dark-mode="dark"] :is(.tm-columns-schema-dialog, .tm-options-dialog, .tm-richtext-dialog, pk-dialog:has(> .tm-options-dialog-body))::part(panel)::backdrop {
     background: var(--shade-bg);
 }
-:root[data-dark-mode="dark"] :is(.tm-columns-schema-dialog, .tm-options-dialog, .tm-richtext-dialog)::part(header),
-:root[data-dark-mode="dark"] :is(.tm-columns-schema-dialog, .tm-options-dialog, .tm-richtext-dialog)::part(footer) {
+:root[data-dark-mode="dark"] :is(.tm-columns-schema-dialog, .tm-options-dialog, .tm-richtext-dialog, pk-dialog:has(> .tm-options-dialog-body))::part(header),
+:root[data-dark-mode="dark"] :is(.tm-columns-schema-dialog, .tm-options-dialog, .tm-richtext-dialog, pk-dialog:has(> .tm-options-dialog-body))::part(footer) {
     background: var(--dm-surface);
     border-color: var(--dm-border-muted);
 }

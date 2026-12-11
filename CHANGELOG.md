@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Matched Commerce's fulfillment quantity inputs and Hyper's Delete action to Craft's dark mode styling.
+- Themed the Comments Appearance preview toolbar, device buttons, and frame while keeping the sample page tied to the Comments theme setting.
+- Themed Table Maker's Merge Cells dialog and kept Field Manager's import dropdowns aligned when errors wrap.
+- Improved dark-mode contrast for Formie report date pickers and chart labels.
+
 ## 1.0.4 - 2026-11-29
 
 ### Added
