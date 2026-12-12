@@ -3,5 +3,6 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     target-branch: v1
+    open-pull-requests-limit: 0
     schedule:
       interval: weekly
