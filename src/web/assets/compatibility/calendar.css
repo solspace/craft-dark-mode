@@ -20,6 +20,26 @@
 :root[data-dark-mode="dark"] .tippy-box[data-theme~="calendar-event"][data-placement^="left"] > .tippy-arrow::before { border-left-color: var(--dm-overlay); }
 :root[data-dark-mode="dark"] .tippy-box[data-theme~="calendar-event"][data-placement^="right"] > .tippy-arrow::before { border-right-color: var(--dm-overlay); }
 
+/* The quick-create dialog uses its own surfaces outside Craft's modal component. */
+:root[data-dark-mode="dark"] .sc-event-creator-modal {
+    color: var(--dm-text);
+    background: var(--modal-bg);
+    box-shadow: var(--modal-shadow);
+}
+:root[data-dark-mode="dark"] .sc-event-creator-modal__titlebar,
+:root[data-dark-mode="dark"] .sc-event-creator-modal #event-creator div.buttons {
+    background: var(--dm-raised);
+}
+:root[data-dark-mode="dark"] .sc-event-creator-modal__titlebar {
+    color: var(--dm-heading);
+    border-bottom-color: var(--dm-border-muted);
+}
+:root[data-dark-mode="dark"] .sc-event-creator-modal #event-creator div.buttons {
+    box-shadow: inset 0 1px var(--dm-border-muted);
+}
+:root[data-dark-mode="dark"] .sc-event-creator-modal__close { color: var(--dm-muted); }
+:root[data-dark-mode="dark"] .sc-event-creator-modal__close:hover { color: var(--dm-text); }
+
 /* Calendar 5's React recurrence editor predates Craft's semantic controls. */
 :root[data-dark-mode="dark"] [data-event-builder] :is(input, select) {
     color: var(--dm-text);
@@ -52,6 +72,76 @@
 }
 :root[data-dark-mode="dark"] [data-event-builder] [role="checkbox"][aria-checked="false"] > div {
     background: var(--dm-muted);
+}
+
+/* Calendar 5 bundles react-datepicker separately from Craft's date fields. */
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker {
+    color: var(--dm-text);
+    background: var(--dm-overlay);
+    border-color: var(--dm-border);
+    box-shadow: var(--menu-shadow);
+}
+:root[data-dark-mode="dark"] [data-event-builder] :is(.react-datepicker__header, .react-datepicker__today-button) {
+    color: var(--dm-heading);
+    background: var(--dm-raised);
+    border-color: var(--dm-border-muted);
+}
+:root[data-dark-mode="dark"] [data-event-builder] :is(.react-datepicker__current-month, .react-datepicker-time__header) {
+    color: var(--dm-heading);
+}
+:root[data-dark-mode="dark"] [data-event-builder] :is(.react-datepicker__day, .react-datepicker__day-name) {
+    color: var(--dm-text);
+}
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker__day--outside-month { color: var(--dm-muted); }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker .react-datepicker__day--today:not(.react-datepicker__day--selected) {
+    color: var(--dm-heading);
+    border-color: var(--dm-muted);
+}
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker .react-datepicker__day:not(.react-datepicker__day--disabled, .react-datepicker__day--selected, .react-datepicker__day--keyboard-selected):hover,
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker :is(.react-datepicker__year-option, .react-datepicker__month-option, .react-datepicker__today-button):hover {
+    background: var(--dm-hover);
+}
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker :is(.react-datepicker__day--selected, .react-datepicker__day--keyboard-selected) {
+    color: var(--dm-control-selected-text);
+    background: var(--dm-control-selected-bg);
+}
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker__day--disabled {
+    /* Calendar's own picker stylesheet marks its disabled day palette important. */
+    color: var(--dm-muted) !important;
+    background: transparent !important;
+}
+:root[data-dark-mode="dark"] [data-event-builder] :is(.react-datepicker__year-dropdown, .react-datepicker__month-dropdown) {
+    color: var(--dm-text);
+    background: var(--dm-raised);
+    border-color: var(--dm-border);
+}
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker :is(.react-datepicker__navigation, .react-datepicker__month-read-view--down-arrow, .react-datepicker__year-read-view--down-arrow) {
+    color: var(--dm-muted);
+}
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker :is(.react-datepicker__navigation:hover, .react-datepicker__month-read-view:hover .react-datepicker__month-read-view--down-arrow, .react-datepicker__year-read-view:hover .react-datepicker__year-read-view--down-arrow) {
+    color: var(--dm-heading);
+}
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker :is(.react-datepicker__navigation--previous, .react-datepicker__navigation--previous:hover) { border-right-color: currentColor; }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker :is(.react-datepicker__navigation--next, .react-datepicker__navigation--next:hover) { border-left-color: currentColor; }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker :is(.react-datepicker__navigation--years-previous, .react-datepicker__month-read-view--down-arrow, .react-datepicker__year-read-view--down-arrow) { border-top-color: currentColor; }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker .react-datepicker__navigation--years-upcoming { border-bottom-color: currentColor; }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker :is(.react-datepicker__month-read-view--down-arrow, .react-datepicker__year-read-view--down-arrow)::before { border-top-color: currentColor; }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker-popper[data-placement^="bottom"] .react-datepicker__triangle {
+    border-bottom-color: var(--dm-raised) !important;
+}
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker-popper[data-placement^="bottom"] .react-datepicker__triangle::before { border-bottom-color: var(--dm-border); }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker-popper[data-placement^="top"] .react-datepicker__triangle { border-top-color: var(--dm-overlay); }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker-popper[data-placement^="top"] .react-datepicker__triangle::before { border-top-color: var(--dm-border); }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker__time-container { border-color: var(--dm-border-muted); }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker__time-container .react-datepicker__time {
+    color: var(--dm-text);
+    background: var(--dm-overlay);
+}
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker .react-datepicker__time-list-item:not(.react-datepicker__time-list-item--disabled, .react-datepicker__time-list-item--selected):hover { background: var(--dm-hover); }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker .react-datepicker__time-list-item--disabled { color: var(--dm-muted); }
+:root[data-dark-mode="dark"] [data-event-builder] .react-datepicker .react-datepicker__time-list-item--selected {
+    color: var(--dm-control-selected-text);
+    background: var(--dm-control-selected-bg) !important;
 }
 
 /* The demo installer lists files; these are UI boxes, not template previews. */
