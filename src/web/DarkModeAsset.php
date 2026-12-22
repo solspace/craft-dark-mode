@@ -53,7 +53,7 @@ final class DarkModeAsset extends AssetBundle
         'seo' => [['css' => ['compatibility/seo.css']]],
         'seo-fields' => [['css' => ['compatibility/seo-fields.css']]],
         'seomatic' => [['css' => ['compatibility/seomatic.css']]],
-        'sherlock' => [['css' => ['compatibility/sherlock.css'], 'sections' => ['sherlock']]],
+        'sherlock' => [['css' => ['compatibility/sherlock.css'], 'sections' => ['sherlock', 'settings']]],
         'simplemap' => [
             // Map fields can render in editors and slideouts throughout the CP.
             ['css' => ['compatibility/maps.css']],

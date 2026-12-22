@@ -20,7 +20,7 @@
     --ck-color-input-border: var(--input-border-color);
     --ck-color-input-text: var(--text-color);
     --ck-color-dropdown-panel-background: var(--dm-overlay);
-    --ck-color-dropdown-panel-border: var(--dm-border);
+    --ck-color-dropdown-panel-border: var(--gray-350);
     --ck-color-list-background: var(--dm-overlay);
     --ck-color-list-button-hover-background: var(--dm-hover);
     --ck-color-list-button-on-background: var(--dm-selected);
@@ -47,6 +47,68 @@
 
 :root[data-dark-mode="dark"] .ck.ck-balloon-panel.ck-tooltip {
     --ck-color-panel-background: var(--dm-tooltip-bg);
+}
+
+:root[data-dark-mode="dark"] .ck.ck-balloon-panel:has(.ck-form, .ck-toolbar) {
+    --ck-color-panel-border: var(--gray-350);
+}
+
+:root[data-dark-mode="dark"] .ck.ck-dialog {
+    --ck-color-dialog-background: var(--modal-bg);
+    --ck-color-base-border: var(--gray-350);
+    --ck-color-dialog-form-header-border: var(--dm-border-muted);
+}
+
+:root[data-dark-mode="dark"] .ck.ck-accessibility-help-dialog {
+    --ck-accessibility-help-dialog-border-color: var(--dm-border-muted);
+    --ck-accessibility-help-dialog-code-background-color: var(--dm-selected);
+    --ck-accessibility-help-dialog-kbd-shadow-color: var(--dm-border);
+}
+
+:root[data-dark-mode="dark"] .ck.ck-input::placeholder {
+    color: var(--dm-muted);
+}
+
+/* Craft removes the link-type button border when it is unfocused. */
+:root[data-dark-mode="dark"] .ck.ck-form .link-type-group .ck-dropdown__button {
+    background-color: var(--dm-raised);
+    border-width: 0;
+}
+
+:root[data-dark-mode="dark"] .ck.ck-form .link-type-group .ck-dropdown__button:not(:focus) {
+    box-shadow: inset 0 0 0 1px var(--gray-350);
+}
+
+:root[data-dark-mode="dark"] .ck.ck-form .link-type-group .ck-dropdown__button:hover {
+    background-color: var(--dm-hover);
+}
+
+:root[data-dark-mode="dark"] .ck.ck-form .link-type-group .ck-dropdown__button[aria-expanded="true"] {
+    background-color: var(--dm-selected);
+}
+
+/* Craft also removes the native border from CKEditor dropdown panels. */
+:root[data-dark-mode="dark"] .ck.ck-dropdown__panel {
+    outline: 1px solid var(--ck-color-dropdown-panel-border);
+}
+
+:root[data-dark-mode="dark"] .ck-dropdown__panel .ck-list-item-button.ck-on {
+    --ck-color-list-background: var(--dm-control-selected-bg);
+    --ck-color-list-button-hover-background: var(--dm-control-selected-bg);
+    --ck-color-text: var(--dm-control-selected-text);
+}
+
+:root[data-dark-mode="dark"] .ck-insert-table-dropdown-grid-box {
+    --ck-color-base-border: var(--gray-350);
+    --ck-color-focus-outer-shadow: var(--dm-control-selected-bg);
+}
+
+:root[data-dark-mode="dark"] .ck-list-styles-dropdown .ck-dropdown__panel .ck-button__icon path[fill-opacity] {
+    fill-opacity: .55;
+}
+
+:root[data-dark-mode="dark"] a.ck-link-toolbar__preview {
+    --ck-color-link-default: var(--dm-link);
 }
 
 :root[data-dark-mode="dark"] .ckeditor-tb--item.draghelper {

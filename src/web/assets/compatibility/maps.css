@@ -1,6 +1,9 @@
-/* Maps (SimpleMap): theme its controls, never filter tiles or marker artwork. */
+/* Maps (SimpleMap): theme its controls and the canvas behind its tiles. */
 :root[data-dark-mode="dark"] [class^="App_wrap_"] {
     color: var(--dm-text);
+}
+:root[data-dark-mode="dark"] [class^="App_wrap_"] .leaflet-container {
+    background-color: var(--dm-canvas);
 }
 :root[data-dark-mode="dark"] [class^="App_wrap_"] :is([class*="Search_input_"], [class^="Search_results_"], [class^="Address_grid_"], [class^="Map_control_"] button) {
     color: var(--dm-text);

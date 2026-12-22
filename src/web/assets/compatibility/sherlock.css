@@ -14,3 +14,17 @@
 :root[data-dark-mode="dark"] .sherlock i.type {
     color: var(--dm-muted);
 }
+
+:root[data-dark-mode="dark"] .sherlock-settings .paid {
+    background-color: var(--dm-overlay);
+    border-color: var(--dm-border-muted);
+}
+
+:root[data-dark-mode="dark"] .sherlock-settings .paid::before {
+    background-color: transparent;
+}
+
+:root[data-dark-mode="dark"] .sherlock-settings .paid .tag {
+    background-color: var(--dm-selected);
+    color: var(--dm-text);
+}

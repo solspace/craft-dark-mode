@@ -123,6 +123,13 @@
         .formie-field-preview-phone-country-flag { background: var(--dm-border); }
         .formie-field-preview-control--phone-combined .formie-field-preview-input--phone-inline { background: transparent; }
         .formie-field-preview-sub-label { color: var(--dm-muted); }
+        /* The builder's Label Hidden badge uses a fixed light palette. */
+        [data-field-id] [class~="bg-[#f8fafc]"][class~="border-[#94a3b8]"]:has(> pk-icon) {
+            color: var(--dm-text); background: var(--dm-raised); border-color: var(--dm-border);
+        }
+        [data-field-id] [class~="bg-[#eef2ff]"][class~="border-[#6366f1]"]:has(> pk-icon) {
+            color: var(--fg-notice); background: var(--bg-notice); border-color: var(--fg-notice);
+        }
         .formie-field-preview-sub-label::before { background: var(--dm-surface); }
         [data-field-id]:hover .formie-field-preview-sub-label::before { background: var(--dm-hover); }
         .formie-field-edit-header { background: var(--dm-overlay); border-color: var(--dm-border-muted); }

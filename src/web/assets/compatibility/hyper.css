@@ -23,6 +23,23 @@
     --pk-shadow-popup: var(--menu-shadow);
 }
 
+/* The General Settings empty state is outside Hyper's configurator. */
+:root[data-dark-mode="dark"] body:has(#sidebar a.sel:is([href$="/hyper/settings"], [href*="/hyper/settings?"])) #content pk-state-panel[variant="empty"]::part(title) {
+    color: var(--dm-heading);
+}
+
+:root[data-dark-mode="dark"] body:has(#sidebar a.sel:is([href$="/hyper/settings"], [href*="/hyper/settings?"])) #content pk-state-panel[variant="empty"]::part(body) {
+    color: var(--dm-muted);
+}
+
+:root[data-dark-mode="dark"] body:has(#sidebar a.sel:is([href$="/hyper/settings"], [href*="/hyper/settings?"])) #content pk-state-panel[variant="empty"]::part(icon) {
+    color: var(--dm-text);
+}
+
+:root[data-dark-mode="dark"] body:has(#sidebar a.sel:is([href$="/hyper/settings"], [href*="/hyper/settings?"])) #content pk-state-panel[variant="empty"]::part(icon-shell) {
+    background: var(--dm-raised);
+}
+
 /* Hyper's link-type configurator uses fixed light surfaces outside shadow DOM. */
 :root[data-dark-mode="dark"] .hc-wrapper {
     color: var(--dm-text);

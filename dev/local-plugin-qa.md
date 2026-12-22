@@ -280,3 +280,30 @@ The existing Formie Forms field (ID 43, handle `formie`) initially had no field 
 Site backup: `backups/before-formie-usage-20261117/`. Seed and verification manifest: `storage/qa-fixtures/tools/formie-usage-seed.php` and `formie-usage-verification.json`. The seed is idempotent and preserves other section entry types.
 
 Form Usage follow-up: actual table links now use the standard dark link blue (`rgb(130, 178, 226)`) instead of Formie's fixed `rgb(37, 99, 235)`, with heading ink (`rgb(209, 217, 224)`) on hover. Rules are restricted to the builder Usage panel's table links. Browser checks confirmed all three links, real hover, and vertical centering within 0.25px across the rows; row heights and link line heights are unchanged. All 51 Node tests, Composer validation (existing advisory), and whitespace checks pass.
+
+## Plugin update review — 2026-12-21
+
+Compared the current `craft5.test` lockfile with the December 11 pre-update backup. Craft moved from **5.12.4 to 5.12.7**, and **34 of 61 locked plugin packages** changed versions. Chrome showed Craft 5.12.7 and the current branch's darkMode assets. Control Panel CSS and Control Panel JS are disabled on this site.
+
+### Browser coverage
+
+| Area | Representative checks |
+| --- | --- |
+| Calendar 5.1 and Craft | Month and dashboard widgets, quick-create, recurring event editor with selected days and an exception, and a literal angle-bracket title on the calendar and front end. Checked Craft's plugin registry and Updates utility. |
+| CKEditor 5.11 and authoring fields | Fullscreen toolbar and text inside a related-entry slideout, plus the populated Vizy, Neo, Hyper, Maps and code-field fixtures. On a follow-up in both Dark and Light, Escape left fullscreen active and Command+Shift+F exited while keeping the slideout open. Craft's CKEditor integration stops Escape from reaching Craft's overlay manager, and the installed editor binds fullscreen to Command+Shift+F on macOS. The darkMode comparison script was absent from the test page. [CKEditor fullscreen documentation](https://ckeditor.com/docs/ckeditor5/latest/features/fullscreen.html) |
+| Forms | Populated Formie builder, hidden-label badge, notification dialog and report view. Freeform 5.19.11's inline icons in its populated builder and submission reply editor, plus dashboard widgets. |
+| Navigation and moderation | Navigation 4.3.1's on-demand row menu, CP Nav's demo layout and row menu, Comments' populated Commenters index and Spam Protection page, and a multilingual Workflow review. |
+| Table Maker 5.3 and Wishlist 3.2 | Existing merged row, Merge Cells dialog and span options, both new Wishlist widget configuration dialogs, and the Wishlist Saves entry metadata. |
+| Utilities and settings | Blitz's new refresh options and tag picker, Translations' per-language filters, Multi Translator's Glossaries, Style Rules and Freeform Forms, and the Craft and plugin MCP settings screens. Also checked the populated plugin landing pages and the available settings links, including Campaign, Commerce, Feed Me, Maps, SEO tools and Sherlock. |
+
+### Compatibility fixes
+
+- **Formie 4.6** uses the dark neutral palette for the new Label Hidden badge. The icon and label centers matched and the badge retained its 20 px height in both appearances.
+- **Hyper** uses semantic text, icon and surface colors on the General Settings empty state. The glyph, its container, the heading and the description remained centered.
+- **SimpleMap** uses the dark canvas color behind Leaflet tiles. The controls and tile images were checked on the Maps fixture. The provider returned “API key required” tiles, so live cartography was unavailable.
+- **Google Maps** uses the semantic notice palette on the API-key help tip. The bulb, text and link align on the same row.
+- **Sherlock** uses dark surfaces on Plus Feature settings cards and makes their tags readable while preserving the edition gate. Verified the info icon beside the tag and checked that the report still loaded.
+
+Confirmed native Light colors on all five changed surfaces and restored the account's Dark preference. Inspected dialogs and widgets without saving content, changing plugin settings, running imports or payments, sending mail, or connecting an integration. Coverage is for representative screens on the installed versions in Chrome. Workflows requiring external services, output generation, or committed content changes were outside this visual pass.
+
+Automated verification passed for all 52 Node tests, changed PHP syntax and `git diff --check`. Composer validation passed with the existing explicit-version advisory.

@@ -1,3 +1,37 @@
+:root[data-dark-mode="dark"] .readable blockquote.note.tip:has(> p > a[href*="/utilities/test-google-api-keys"]) {
+    color: var(--dm-text);
+    border-color: var(--fg-notice);
+    background-color: var(--bg-notice);
+
+    &::before, & a {
+        color: var(--fg-notice);
+    }
+}
+
+:root[data-dark-mode="dark"] .gm-api-status .gm-status-pending {
+    color: var(--dm-text);
+    background-color: var(--dm-raised);
+    box-shadow: inset 0 0 0 1px var(--dm-border);
+}
+
+:root[data-dark-mode="dark"] .gm-api-status .gm-status-valid {
+    color: var(--fg-success);
+    background-color: var(--bg-success);
+    box-shadow: inset 0 0 0 1px var(--border-success);
+}
+
+:root[data-dark-mode="dark"] .gm-api-status .gm-status-legacy {
+    color: var(--fg-warning);
+    background-color: var(--bg-warning);
+    box-shadow: inset 0 0 0 1px var(--border-warning);
+}
+
+:root[data-dark-mode="dark"] .gm-api-status .gm-status-invalid {
+    color: var(--fg-error);
+    background-color: var(--bg-error);
+    box-shadow: inset 0 0 0 1px var(--border-error);
+}
+
 /* Google renders autocomplete under body and sets its warning colors inline. */
 :root[data-dark-mode="dark"] body:has([data-gm-address-root]) > .pac-container:has(.dismissButton) {
     background-color: var(--dm-overlay);
