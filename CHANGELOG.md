@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.6 - 2026-12-22
+
+### Fixed
+- Improved dark-mode styling for Calendar 5 event dialogs, recurrence controls, and date pickers.
+- Improved contrast in CKEditor dropdowns, link previews, the table picker, and the Accessibility Help dialog.
+- Updated Formie's **Hidden** and **Label Hidden** badges for dark mode.
+- Fixed dark-mode styling for the SimpleMap canvas, Google Maps API test badges and help tip, Hyper's settings empty state, and Sherlock's Plus Feature cards.
+
 ## 1.0.5 - 2026-12-12
 
 ### Fixed
